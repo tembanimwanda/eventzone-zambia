@@ -1,0 +1,368 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   admin.css — EventZone Admin Dashboard
+   Extends the shared industrial dark design system from index.css
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Admin body override ── */
+body {
+  background: #0d0d1f;
+}
+
+/* ── Admin layout ── */
+.admin-main {
+  padding: 40px 0 80px;
+  min-height: calc(100vh - 64px);
+}
+
+.admin-section {
+  background: #1a1a3d;
+  border-radius: 14px;
+  padding: 28px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(124, 58, 237, 0.15);
+  transition: border-color 0.2s;
+}
+
+.admin-section:hover {
+  border-color: rgba(124, 58, 237, 0.25);
+}
+
+.admin-section-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #f0f0ff;
+  margin-bottom: 20px;
+  letter-spacing: -0.3px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.section-header .admin-section-title {
+  margin-bottom: 0;
+}
+
+/* ── Stat Cards ── */
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #1e1e2e 0%, #252535 100%);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #7c3aed, #f59e0b);
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(124, 58, 237, 0.4);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.2);
+}
+
+.stat-card i {
+  font-size: 28px;
+  color: #7c3aed;
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: #a0a0c0;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: #f0f0ff;
+  letter-spacing: -0.5px;
+}
+
+/* ── Filter Row ── */
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-row label {
+  font-weight: 700;
+  font-size: 13px;
+  color: #a0a0c0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.filter-row select {
+  padding: 8px 12px;
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  background: #141420;
+  color: #f0f0ff;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.filter-row select:hover,
+.filter-row select:focus {
+  border-color: #7c3aed;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+
+.filter-row select option {
+  background: #141420;
+  color: #f0f0ff;
+}
+
+/* ── Tables ── */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(124, 58, 237, 0.15);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.admin-table thead {
+  background: rgba(124, 58, 237, 0.06);
+}
+
+.admin-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 700;
+  color: #a0a0c0;
+  border-bottom: 1px solid rgba(124, 58, 237, 0.15);
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 11px;
+}
+
+.admin-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(124, 58, 237, 0.06);
+  color: #c0c0d8;
+  vertical-align: middle;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table tbody tr:hover {
+  background: rgba(124, 58, 237, 0.05);
+}
+
+.loading-cell {
+  text-align: center;
+  color: #606080;
+  padding: 32px !important;
+  font-size: 14px;
+}
+
+/* ── Status Badges ── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+  letter-spacing: 0.3px;
+}
+
+.badge-pending   { background: rgba(245, 158, 11, 0.12); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+.badge-confirmed { background: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+.badge-cancelled { background: rgba(239, 68, 68, 0.12);  color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+.badge-guest     { background: rgba(124, 58, 237, 0.12); color: #a78bfa; border: 1px solid rgba(124, 58, 237, 0.3); }
+.badge-admin     { background: rgba(245, 158, 11, 0.12); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+.badge-concert   { background: rgba(124, 58, 237, 0.12); color: #a78bfa; border: 1px solid rgba(124, 58, 237, 0.3); }
+.badge-show      { background: rgba(245, 158, 11, 0.12); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+.badge-sport     { background: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+
+/* ── Pagination ── */
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+
+.pagination button {
+  padding: 7px 14px;
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  border-radius: 6px;
+  background: transparent;
+  color: #a0a0c0;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: #7c3aed;
+  color: #fff;
+  border-color: #7c3aed;
+}
+
+.pagination button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.pagination .page-info {
+  font-size: 13px;
+  color: #606080;
+}
+
+/* ── Add Event Form ── */
+.add-event-form {
+  background: rgba(124, 58, 237, 0.04);
+  border-radius: 10px;
+  padding: 22px;
+  border: 1px solid rgba(124, 58, 237, 0.18);
+}
+
+.add-event-form h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 18px;
+  color: #f0f0ff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Admin form overrides */
+.admin-main .form-group label {
+  color: #a0a0c0;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-main .form-group input,
+.admin-main .form-group select {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  color: #f0f0ff;
+  border-radius: 8px;
+  padding: 9px 12px;
+  width: 100%;
+  font-size: 13px;
+  box-sizing: border-box;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.admin-main .form-group input::placeholder {
+  color: #505070;
+}
+
+.admin-main .form-group input:focus,
+.admin-main .form-group select:focus {
+  outline: none;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+  background: rgba(124, 58, 237, 0.06);
+}
+
+.admin-main .form-group select option {
+  background: #141420;
+  color: #f0f0ff;
+}
+
+.admin-main .form-error {
+  background: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+/* ── Deactivate button ── */
+.btn-deactivate {
+  padding: 5px 12px;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background: transparent;
+  color: #f87171;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.btn-deactivate:hover {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.6);
+}
+
+.btn-deactivate:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .stats-cards  { grid-template-columns: repeat(2, 1fr); }
+  .form-row     { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .stats-cards  { grid-template-columns: 1fr; }
+  .form-row     { grid-template-columns: 1fr; }
+  .section-header { flex-direction: column; align-items: flex-start; }
+  .admin-section  { padding: 18px; }
+}

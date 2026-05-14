@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventZone — Your Gateway to Live Entertainment</title>
+  <link rel="stylesheet" href="index.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="footer.css" />
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="container header-wrapper">
+
+    <div class="logo">
+      <h1>⚡ EventZone</h1>
+      <small>Your Gateway to Live Entertainment</small>
+    </div>
+
+    <nav class="nav" id="navMenu">
+      <a href="#home">Home</a>
+      <a href="#events">Events</a>
+      <a href="#how">How It Works</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+
+    <div class="actions">
+      <button class="btn outline" onclick="openLogin()">Login</button>
+      <button class="btn primary" onclick="openRegister()">Register</button>
+    </div>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+  </div>
+</header>
+
+
+<!-- ================= HERO ================= -->
+<section id="home" class="hero">
+  <div class="container hero-grid">
+
+    <div class="hero-text">
+      <h2>Book Your Next <span>Live Experience</span></h2>
+      <p>
+        Concerts, comedy shows, sports matches — get your tickets instantly
+        and never miss a moment of live entertainment.
+      </p>
+
+      <div class="search-box">
+        <select id="heroCategory" onchange="filterEvents()">
+          <option value="all">🎭 All Events</option>
+          <option value="concert">🎵 Concerts</option>
+          <option value="show">🎪 Shows</option>
+          <option value="sport">⚽ Sports</option>
+        </select>
+        <input type="date" id="heroDate" onchange="filterEvents()" />
+        <button class="btn primary" onclick="filterEvents()">Search</button>
+      </div>
+
+      <div class="hero-buttons">
+        <button class="btn primary large" onclick="scrollToEvents()">Get Tickets</button>
+        <button class="btn outline large" onclick="scrollToEvents()">Browse Events</button>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="static/gettyimages-638650658-612x612.jpg"
+           alt="Live concert crowd" loading="lazy" />
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= STATS ================= -->
+<section class="stats">
+  <div class="container stats-grid">
+    <div><h3>50+</h3><p>Events This Month</p></div>
+    <div><h3>12K+</h3><p>Tickets Sold</p></div>
+    <div><h3>8K+</h3><p>Happy Fans</p></div>
+    <div><h3>24/7</h3><p>Support</p></div>
+  </div>
+</section>
+
+
+<!-- ================= FEATURED EVENTS ================= -->
+<section id="events" class="section">
+  <div class="container">
+
+    <h2 class="title">Featured Events</h2>
+    <p class="subtitle">Discover the hottest concerts, shows, and sports events near you</p>
+
+    <!-- Category filter buttons -->
+    <div class="category-filter">
+      <button class="filter-btn active" onclick="setCategory('all', this)">All</button>
+      <button class="filter-btn" onclick="setCategory('concert', this)">🎵 Concerts</button>
+      <button class="filter-btn" onclick="setCategory('show', this)">🎪 Shows</button>
+      <button class="filter-btn" onclick="setCategory('sport', this)">⚽ Sports</button>
+    </div>
+
+    <div class="grid" id="eventsGrid">
+      <p style="text-align:center;padding:40px;color:#666;grid-column:1/-1;">Loading events…</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how" class="section alt">
+  <div class="container">
+    <h2 class="title">How It Works</h2>
+    <p class="subtitle">Four simple steps to your next live experience</p>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <div class="step-icon">🔍</div>
+        <h4>Browse Events</h4>
+        <p>Explore concerts, shows, and sports matches happening near you.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <div class="step-icon">🎟️</div>
+        <h4>Select Tickets</h4>
+        <p>Choose how many tickets you need and see the live total instantly.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <div class="step-icon">💳</div>
+        <h4>Pay Securely</h4>
+        <p>Pay with your card or MTN Mobile Money — fast and secure.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <div class="step-icon">📱</div>
+        <h4>Get E-Ticket</h4>
+        <p>Receive your booking reference instantly. Show it at the gate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="section">
+  <div class="container">
+    <h2 class="title">Contact Us</h2>
+    <p class="subtitle">Need help booking, planning an event, or want a personalized recommendation? Send us a message and our team will respond within one business day.</p>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Get in Touch</h3>
+        <p>For general inquiries, event planning, group bookings, and support, use the form or contact us directly using the details below.</p>
+
+        <div class="contact-info">
+          <div><i class="fas fa-envelope"></i><a href="mailto:info@eventzone.co.za">info@eventzone.co.za</a></div>
+          <div><i class="fas fa-phone"></i><a href="0973457860">0973457860</a></div>
+          <div><i class="fas fa-map-marker-alt"></i><span>123 Lodge Lane, Twalumba Resort, Lundazi, Zambia</span></div>
+          <div><i class="fas fa-clock"></i><span>Office hours: Mon–Fri, 08:00–18:00</span></div>
+          <div><i class="fas fa-headset"></i><span>Support: 24/7 urgent booking assistance</span></div>
+        </div>
+
+        <div class="contact-card-footer">
+          <p>Prefer quick replies by WhatsApp or phone? Choose your preferred response method in the form.</p>
+        </div>
+      </div>
+
+      <form class="contact-form" action="#" method="post" onsubmit="event.preventDefault(); alert('Message sent!');">
+        <div class="form-group">
+          <label for="contactName">Full Name</label>
+          <input id="contactName" type="text" placeholder="Jane Doe" required />
+        </div>
+        <div class="form-group">
+          <label for="contactEmail">Email Address</label>
+          <input id="contactEmail" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="contactPhone">Phone Number</label>
+          <input id="contactPhone" type="tel" placeholder="0973457860" required />
+        </div>
+        <div class="form-group">
+          <label for="contactSubject">Subject</label>
+          <input id="contactSubject" type="text" placeholder="Booking inquiry, event support, venue question..." required />
+        </div>
+        <div class="form-group">
+          <label for="contactMethod">Preferred Contact Method</label>
+          <select id="contactMethod" required>
+            <option value="email">Email</option>
+            <option value="phone">Phone</option>
+            <option value="whatsapp">WhatsApp</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="contactMessage">Your Message</label>
+          <textarea id="contactMessage" rows="5" placeholder="Tell us what you need and we’ll get back to you shortly." required></textarea>
+        </div>
+        <p class="form-info">We aim to reply within one business day. For urgent booking support, call us directly.</p>
+        <button type="submit" class="btn primary full">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-grid">
+    <!-- Brand Column -->
+    <div class="footer-brand">
+      <h3>⚡ EventZone</h3>
+      <p>Your premier destination for lodge stays and unforgettable events. Book your experience today.</p>
+      <div class="footer-social">
+        <a href="https://facebook.com" aria-label="Follow us on Facebook" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://twitter.com" aria-label="Follow us on Twitter / X" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-x-twitter"></i>
+        </a>
+        <a href="https://instagram.com" aria-label="Follow us on Instagram" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick Links Column -->
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#events">Rooms &amp; Events</a></li>
+        <li><a href="#how">How It Works</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Column -->
+    <div class="footer-contact">
+      <h4>Contact Us</h4>
+      <ul>
+        <li>
+          <i class="fas fa-envelope" aria-hidden="true"></i>
+          <a href="mailto:info@eventzone.co.za">info@eventzone.co.za</a>
+        </li>
+        <li>
+          <i class="fas fa-phone" aria-hidden="true"></i>
+          <a href="tel:+0973567890">0973567890</a>
+        </li>
+        <li>
+          <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+          <span>123 Lodge Lane, twalumba Resort, lundazi,Zambia</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom-bar">
+    <p>© <span id="footer-year"></span> EventZone &mdash; All Rights Reserved</p>
+    <a href="/privacy">Privacy Policy</a>
+  </div>
+</footer>
+
+
+<!-- ================= AUTH MODAL ================= -->
+<div id="authModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal()">&times;</span>
+
+    <div class="auth-tabs">
+      <button id="tabLogin" class="auth-tab active" onclick="showLogin()">Login</button>
+      <button id="tabRegister" class="auth-tab" onclick="showRegister()">Register</button>
+    </div>
+
+    <p id="authError" class="form-error" style="display:none;"></p>
+
+    <!-- Login Form -->
+    <form id="loginForm">
+      <h3 class="modal-title">Welcome Back</h3>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="your@email.com" required />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="Password" required />
+      </div>
+      <button type="submit" class="btn primary full">Login</button>
+      <p class="form-switch">No account? <a href="#" onclick="showRegister();return false;">Register here</a></p>
+    </form>
+
+    <!-- Register Form -->
+    <form id="registerForm" style="display:none;">
+      <h3 class="modal-title">Create Account</h3>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="John Doe" required />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="your@email.com" required />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="Min. 8 characters" required />
+      </div>
+      <button type="submit" class="btn primary full">Create Account</button>
+      <p class="form-switch">Already have an account? <a href="#" onclick="showLogin();return false;">Login here</a></p>
+    </form>
+  </div>
+</div>
+
+
+<!-- ================= TICKET BOOKING MODAL ================= -->
+<div id="bookingModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeBookingModal()">&times;</span>
+    <h3 class="modal-title" id="bookingEventTitle">Get Tickets</h3>
+
+    <div id="bookingEventInfo" style="margin-bottom:16px;font-size:14px;color:#a0a0b8;"></div>
+
+    <div class="form-group">
+      <label>Number of Tickets</label>
+      <div class="quantity-selector">
+        <button type="button" onclick="changeQuantity(-1)">−</button>
+        <span id="ticketQuantity">1</span>
+        <button type="button" onclick="changeQuantity(1)">+</button>
+      </div>
+    </div>
+
+    <div class="booking-total-display" id="bookingTotalDisplay">
+      Total: ZMW 0.00
+    </div>
+
+    <p id="bookingError" class="form-error" style="display:none;"></p>
+    <button class="btn primary full" id="bookSubmitBtn" onclick="submitTicketing()">Confirm Tickets</button>
+  </div>
+</div>
+
+
+<!-- ================= PAYMENT MODAL ================= -->
+<div id="paymentModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <span class="modal-close" onclick="cancelPayment()">&times;</span>
+    <h3 class="modal-title">Complete Payment</h3>
+    <div id="paymentSummary"></div>
+
+    <!-- Payment method tabs -->
+    <div class="payment-tabs">
+      <button id="tabCard" class="payment-tab active" onclick="showCardPayment()">💳 Card</button>
+      <button id="tabMomo" class="payment-tab" onclick="showMomoPayment()">📱 MTN MoMo</button>
+    </div>
+
+    <!-- Card form -->
+    <form id="cardPaymentForm" onsubmit="submitCardPayment(event)">
+      <div class="form-group">
+        <label>Card Number</label>
+        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="form-group">
+          <label>Expiry (MM/YY)</label>
+          <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" />
+        </div>
+        <div class="form-group">
+          <label>CVV</label>
+          <input type="text" id="cardCVV" placeholder="123" maxlength="3" />
+        </div>
+      </div>
+      <p id="cardError" class="form-error" style="display:none"></p>
+      <button type="submit" id="cardSubmitBtn" class="btn primary full">Pay Now</button>
+    </form>
+
+    <!-- MTN MoMo form -->
+    <div id="momoPaymentForm" style="display:none">
+      <!-- Step 1: phone number -->
+      <div id="momoStep1">
+        <div class="momo-logo">📱 MTN Mobile Money</div>
+        <div class="form-group">
+          <label>MTN Phone Number</label>
+          <input type="text" id="momoPhone" placeholder="096XXXXXXX or 076XXXXXXX" maxlength="10" />
+        </div>
+        <p id="momoError" class="form-error" style="display:none"></p>
+        <button onclick="submitMomoStep1()" id="momoStep1Btn" class="btn primary full">Request Payment</button>
+      </div>
+      <!-- Step 2: PIN confirmation -->
+      <div id="momoStep2" style="display:none">
+        <div class="momo-pending">
+          <div style="font-size:40px;text-align:center;margin-bottom:12px">📲</div>
+          <p style="text-align:center;color:#f59e0b;font-weight:600">Check your phone!</p>
+          <p style="text-align:center;font-size:13px;color:#aaa;margin-bottom:16px">Enter your MTN MoMo PIN to confirm the payment</p>
+        </div>
+        <div class="form-group">
+          <label>MTN MoMo PIN (4 digits)</label>
+          <input type="password" id="momoPin" placeholder="••••" maxlength="4" />
+        </div>
+        <p id="momoPinError" class="form-error" style="display:none"></p>
+        <button onclick="submitMomoStep2()" id="momoStep2Btn" class="btn primary full">Confirm Payment</button>
+        <button onclick="resetMomoFlow()" class="btn outline full" style="margin-top:8px">← Change Number</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn outline full" style="margin-top:8px" onclick="cancelPayment()">Cancel</button>
+  </div>
+</div>
+
+
+<!-- ================= CONFIRMATION MODAL ================= -->
+<div id="confirmationModal" class="modal" style="display:none;">
+  <div class="modal-content" style="text-align:center;">
+    <div class="confirmation-icon">🎉</div>
+    <h3 class="modal-title" style="text-align:center;">Booking Confirmed!</h3>
+    <p class="confirmation-ref" id="confirmationRef"></p>
+    <div class="qr-placeholder">🎟️</div>
+    <p id="confirmationDetails" style="color:#a0a0b8;margin-bottom:20px;font-size:14px;"></p>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <button class="btn success full" id="downloadTicketBtn" style="display:none;">📥 Download Ticket PDF</button>
+      <button class="btn primary full" onclick="closeConfirmation()">Done</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================= SCRIPTS ================= -->
+<script src="login.js"></script>
+<script src="javascript.js"></script>
+<script src="footer.js"></script>
+
+</body>
+</html>

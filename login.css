@@ -1,0 +1,201 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   login.css — SmartLodge / EventZone Authentication Page
+   Extends the shared industrial dark design system from index.css
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* login.css only adds overrides specific to the login/booking page.
+   The base dark theme, header, buttons, modals, and footer come from
+   index.css which is loaded first. */
+
+/* ── Page-specific hero override ── */
+.hero {
+  padding: 80px 0 60px;
+}
+
+.hero-grid {
+  grid-template-columns: 1fr;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 42px;
+}
+
+.hero p {
+  font-size: 16px;
+  max-width: 480px;
+  margin: 0 auto 28px;
+}
+
+/* ── Room card overrides ── */
+.card {
+  padding: 24px;
+}
+
+.card h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 22px;
+  font-weight: 800;
+  color: #f59e0b;
+  margin-bottom: 16px;
+}
+
+.card button {
+  width: 100%;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+}
+
+/* ── Login modal overrides ── */
+/* The .modal class from index.css uses display:flex by default.
+   login.html uses display:none inline style, so we just ensure
+   the modal-content looks right. */
+
+.modal-content {
+  max-width: 420px;
+}
+
+/* Tab buttons in login modal */
+.tabs {
+  display: flex;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+}
+
+.tabs button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+  color: #606080;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.tabs button.active,
+.tabs button:first-child {
+  color: #7c3aed;
+  border-bottom-color: #7c3aed;
+}
+
+/* Form inputs in login modal (bare inputs without .form-group wrapper) */
+.modal-content form input[type="email"],
+.modal-content form input[type="password"],
+.modal-content form input[type="text"] {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  border-radius: 8px;
+  background: #141420;
+  color: #f0f0ff;
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.modal-content form input::placeholder {
+  color: #505070;
+}
+
+.modal-content form input:focus {
+  outline: none;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+  background: rgba(124, 58, 237, 0.06);
+}
+
+.modal-content form h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #f0f0ff;
+  margin-bottom: 16px;
+}
+
+.modal-content form button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  margin-top: 4px;
+}
+
+.modal-content form button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+}
+
+.modal-content form button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#authError {
+  background: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #606080;
+  background: none;
+  border: none;
+  transition: color 0.2s;
+  line-height: 1;
+}
+
+.close:hover { color: #f0f0ff; }
+
+.hidden { display: none !important; }
+
+/* ── Contact section override ── */
+.contact {
+  max-width: 500px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hero h2 { font-size: 30px; }
+}
